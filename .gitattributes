@@ -1,0 +1,5 @@
+# Keep Linux line endings for scripts, so they run on the Azure VM
+*.sh text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf

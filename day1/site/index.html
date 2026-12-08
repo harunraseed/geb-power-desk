@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | GEB Power Desk</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="demo-ribbon">Training demo app for a cloud workshop. Not an official website. All data is made up.</div>
+  <header>
+    <nav class="nav">
+      <div class="brand"><span class="bolt">&#9889;</span> GEB Power Desk</div>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="tariff.html" class="">Tariff</a></li>
+        <li><a href="outages.html" class="">Outages</a></li>
+        <li><a href="contact.html" class="">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="inner">
+      <h1>Power updates, anytime.</h1>
+      <p>Check outage notices, understand your tariff and reach the helpline, 24x7.</p>
+      <a class="btn" href="outages.html">See outage notices</a>
+      <a class="btn secondary" href="tariff.html">View tariff</a>
+    </div>
+  </section>
+  <main>
+    <div class="alert"><strong>Live notice:</strong> Heavy rain in South Gujarat. Some feeders in Surat and Navsari are under repair. Expected restoration: 2 to 4 hours.</div>
+    <div class="cards">
+      <div class="card"><div class="icon">&#128268;</div><h3>Outage notices</h3><p>Planned shutdowns and live faults in your area.</p><a href="outages.html">Check now</a></div>
+      <div class="card"><div class="icon">&#128176;</div><h3>Tariff</h3><p>See how your monthly bill is calculated, slab by slab.</p><a href="tariff.html">View slabs</a></div>
+      <div class="card"><div class="icon">&#128222;</div><h3>Helpline</h3><p>Call or email us for any power or billing issue.</p><a href="contact.html">Contact us</a></div>
+    </div>
+    <div class="server-box">&#128421; This page is served by: <strong id="server">checking...</strong></div>
+  </main>
+  <script>
+    // On the VM, the setup script writes the VM name into server.txt.
+    // On App Service there is no server.txt, so we show "Azure App Service".
+    fetch("server.txt")
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(t => document.getElementById("server").textContent = t.trim())
+      .catch(() => document.getElementById("server").textContent = "Azure App Service (PaaS)");
+  </script>
+  <footer>GEB Power Desk &middot; Cloud workshop demo &middot; Day 1: Hosting in the cloud</footer>
+</body>
+</html>
